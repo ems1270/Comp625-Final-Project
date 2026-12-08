@@ -3,6 +3,7 @@
 
 #include "LinkedList.h"
 #include "ResizableArray.h"
+#include "Entry.h"
 #include "Node.h"
 
 #include <string>
@@ -14,12 +15,12 @@ class Database
 {
     private:
         LinkedList* movies = new LinkedList();
-        ResizableArray<Node>* actors = new ResizableArray<Node>();
-        ResizableArray<Node>* directors = new ResizableArray<Node>();
-        ResizableArray<Node>* years = new ResizableArray<Node>();
+        ResizableArray<Entry>* titles = new ResizableArray<Entry>();
+        ResizableArray<Entry>* actors = new ResizableArray<Entry>();
+        ResizableArray<Entry>* directors = new ResizableArray<Entry>();
+        ResizableArray<Entry>* years = new ResizableArray<Entry>();
 
         ResizableArray<string>* loaded_databases = new ResizableArray<string>();
-        ResizableArray<ResizableArray<Node>>* test = new ResizableArray<ResizableArray<Node>>();
 
         void run();
 

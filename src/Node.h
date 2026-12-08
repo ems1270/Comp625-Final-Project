@@ -7,6 +7,9 @@ using namespace std;
 class Node
 {
     private:
+        Node* next;
+        Node* prev;
+
         string* title;
         string* director;
         string* year;
@@ -29,6 +32,12 @@ class Node
             string* user_id = NULL, 
             string* date = NULL
         );
+
+        Node* getNext();
+        void setNext(Node* node);
+
+        Node* getPrev();
+        void setPrev(Node* node);
 
         string* getTitle();
         void setTitle(string title);
