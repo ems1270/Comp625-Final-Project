@@ -10,6 +10,7 @@ class Entry
 {
     private:
         string catagory;
+        string name;
         ResizableArray<Node>* pointer_array = new ResizableArray<Node>();
         
     public:

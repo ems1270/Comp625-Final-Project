@@ -35,6 +35,11 @@ void LinkedList::addNode(
     return;
 }
 
+Node* LinkedList::getIndex(int idx)
+{
+    return;
+}
+
 Node* LinkedList::findData(string data)
 {
     return;

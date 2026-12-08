@@ -30,6 +30,7 @@ class LinkedList
             string* user_id = NULL, 
             string* date = NULL);
 
+        Node* getIndex(int idx);
         Node* findData(string data);
 };  
 
