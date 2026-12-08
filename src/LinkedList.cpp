@@ -23,14 +23,14 @@ void LinkedList::setTail(Node* node)
 
 // i think allowing for defaults may be a bad idea
 void LinkedList::addNode(
-    string title = "", 
-    string director = "", 
-    string year = "", 
-    int actor_amount = 0, 
+    string* title = NULL, 
+    string* director = NULL, 
+    string* year = NULL, 
+    int* actor_amount = NULL, 
     string* actor_array = NULL, 
     bool checked_out = false, 
-    string user_id = "", 
-    string date = "")
+    string* user_id = NULL, 
+    string* date = NULL)
 {
     return;
 }

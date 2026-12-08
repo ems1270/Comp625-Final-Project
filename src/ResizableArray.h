@@ -9,7 +9,7 @@ class ResizableArray
     private:
         T*[] array = NULL;
         int size;
-        int num_of_entries
+        int num_of_entries;
 
         void resize();
 
@@ -21,7 +21,7 @@ class ResizableArray
         int entryCount();
 
         T* getIndex(int idx);
-        T* find(T* data)
+        T* find(T* data);
 };
 
 #endif

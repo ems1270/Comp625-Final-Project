@@ -7,30 +7,30 @@ using namespace std;
 class Node
 {
     private:
-        string title;
-        string director;
-        string year;
+        string* title;
+        string* director;
+        string* year;
         
-        int actor_amout;
-        string actors = NULL;
+        int* actor_amout;
+        string* actors = NULL;
 
         bool checked_out;
-        string user_id;
-        string check_out_date;
+        string* user_id;
+        string* check_out_date;
         
     public:
         Node(
-            string title = NULL, 
-            string director = NULL, 
-            string year = NULL, 
-            int actor_amount = NULL, 
+            string* title = NULL, 
+            string* director = NULL, 
+            string* year = NULL, 
+            int* actor_amount = NULL, 
             string* actor_array = NULL, 
             bool checked_out = false, 
-            string user_id = NULL, 
-            string date = NULL
+            string* user_id = NULL, 
+            string* date = NULL
         );
 
-        string getTitle();
+        string* getTitle();
         void setTitle(string title);
         
         string getDirector();

@@ -21,14 +21,14 @@ class LinkedList
         void setTail(Node* node);
 
         void addNode(
-            string title = NULL, 
-            string director = NULL, 
-            string year = NULL, 
-            int actor_amount = NULL, 
+            string* title = NULL, 
+            string* director = NULL, 
+            string* year = NULL, 
+            int* actor_amount = NULL, 
             string* actor_array = NULL, 
             bool checked_out = false, 
-            string user_id = NULL, 
-            string date = NULL);
+            string* user_id = NULL, 
+            string* date = NULL);
 
         Node* findData(string data);
 };  
