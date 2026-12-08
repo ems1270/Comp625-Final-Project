@@ -1,0 +1,90 @@
+# Design Class Diagram
+
+```mermaid
+classDiagram
+    class Project{
+        database : Database
+    }
+
+    class Database{
+        movies : LinkedList
+        actors : resizableArray
+        directors : resizableArray
+        year : resizableArray
+
+        -bool init_data(file_name)
+        -Node title_search(tite)
+        -Node director_search(director)
+        -Node year_search(year)
+
+    }
+
+    class resizableArray{
+        -array[size] : generic
+        -num_of_entries
+        -size
+
+        +resizableArray(size)
+        +append(data)
+        +count() : int
+        +size() : int
+        +get_index(index) : data
+        +find(item) : data
+        
+        -resize_array()
+    }
+
+    class LinkedList{
+        -head : Node
+        -tail : Node
+
+        +getHead() : Node
+        +getTail : Node
+
+        +setHead(Node)
+        +setTail(Head)
+
+        +find_info(data) : Node
+    }
+
+    class Node{
+        -title : String
+        -director : String
+        -year : String
+        actor_amount : Int
+        -actors : *Array[String]
+
+        checked_out : bool
+        user_id : string
+        check_out_date : string
+
+        +Node(title, director, year, actor_amount, actor_array, checked_out, user_id, date)
+
+        +getTitle() : String
+        +setTitle(String)
+        
+        +getDirector() : String
+        +setDirector(String)
+        
+        +getActorAmount() : int
+        +setActorAmount(int) 
+        
+        +getActorArray() : Array[String]
+        +addActor(String)
+
+        +checkOut(user_id, date)
+        +checkIn
+    }
+
+    class QuickSort{
+        QuickSort(data_arr)
+    }
+
+    Project "1" -- Database : Creates
+    Database -- "*" resizableArray : Creates
+    Database -- "*" LinkedList : Creates
+    LinkedList "1" -- "*" Node: Creates
+    Database -- "1" QuickSort: Uses
+
+```
+
