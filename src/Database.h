@@ -6,8 +6,9 @@
 #include "Entry.h"
 #include "Node.h"
 
+#include <iostream>
+#include <fstream>
 #include <string>
-
 
 using namespace std;
 
@@ -24,7 +25,7 @@ class Database
 
         void run();
 
-        bool initData(string file_name);
+        void initData();
         Node* titleSearch(string title);
         Node* directorSearch(string name);
         Node* yearSearch(string year);
