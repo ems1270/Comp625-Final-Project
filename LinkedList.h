@@ -3,6 +3,7 @@
 
 #include "Node.h"
 #include <string>
+#include <iostream>
 
 using namespace std;
 
@@ -20,18 +21,20 @@ class LinkedList
         Node* getTail();
         void setTail(Node* node);
 
-        void addNode(
-            string* title = NULL, 
-            string* director = NULL, 
-            string* year = NULL, 
-            int* actor_amount = NULL, 
-            string* actor_array = NULL, 
+        Node* addNode(
+            string title = "", 
+            string director = "", 
+            string year = "", 
+            int actor_amount = 0, 
+            string* actor_array = nullptr, 
             bool checked_out = false, 
-            string* user_id = NULL, 
-            string* date = NULL);
+            string user_id = "", 
+            string date = "");
 
         Node* getIndex(int idx);
-        Node* findData(string data);
+        // Node* findData(string data);
+
+        void print();
 };  
 
 #endif

@@ -7,30 +7,31 @@ using namespace std;
 class Node
 {
     private:
-        Node* next;
-        Node* prev;
+        Node* next = nullptr;
+        Node* prev = nullptr;
 
-        string* title;
-        string* director;
-        string* year;
+        string title;
+        string director;
+        string year;
         
-        int* actor_amout;
-        string* actors = NULL;
+        int max_actor_amount;
+        int curr_actor_amount;
+        string* actor_array = nullptr;
 
         bool checked_out;
-        string* user_id;
-        string* check_out_date;
+        string user_id;
+        string check_out_date;
         
     public:
         Node(
-            string* title = NULL, 
-            string* director = NULL, 
-            string* year = NULL, 
-            int* actor_amount = NULL, 
-            string* actor_array = NULL, 
+            string title = "", 
+            string director = "", 
+            string year = "", 
+            int actor_amount = 0, 
+            string* actor_array = nullptr, 
             bool checked_out = false, 
-            string* user_id = NULL, 
-            string* date = NULL
+            string user_id = "", 
+            string date = ""
         );
 
         Node* getNext();
@@ -39,7 +40,7 @@ class Node
         Node* getPrev();
         void setPrev(Node* node);
 
-        string* getTitle();
+        string getTitle();
         void setTitle(string title);
         
         string getDirector();
@@ -53,6 +54,8 @@ class Node
 
         void checkOut(string user_id, string date);
         void checkIn();
+
+        bool isCheckedOut();
 };
 
 #endif

@@ -1,0 +1,88 @@
+#include "ResizableArray.h"
+#include "Entry.h"
+
+// AI assisted, due to lack of experience with templates
+#include <string>
+#include <iostream>
+
+template <typename T>
+ResizableArray<T>::ResizableArray(int size)
+    : array(nullptr), size(size > 0 ? size : 1), num_of_entries(0)
+{
+    array = new T*[this->size]();
+}
+
+template <typename T>
+void ResizableArray<T>::append(T* data)
+{
+    if (num_of_entries == size)
+    {
+        resize();
+    }
+
+    array[num_of_entries++] = data;
+}
+
+template <typename T>
+void ResizableArray<T>::resize()
+{
+    const int new_size = size * 2;
+    T** new_array = new T*[new_size]();
+
+    for (int idx = 0; idx < num_of_entries; ++idx)
+    {
+        new_array[idx] = array[idx];
+    }
+
+    delete[] array;
+    array = new_array;
+    size = new_size;
+}
+
+template <typename T>
+int ResizableArray<T>::getSize()
+{
+    return size;
+}
+
+template <typename T>
+int ResizableArray<T>::entryCount()
+{
+    return num_of_entries;
+}
+
+template <typename T>
+T** ResizableArray<T>::getIndex(int idx)
+{
+    if (idx < 0 || idx >= num_of_entries)
+    {
+        return nullptr;
+    }
+    return &array[idx];
+}
+
+template <typename T>
+T** ResizableArray<T>::find(T* data)
+{
+    for (int idx = 0; idx < num_of_entries; ++idx)
+    {
+        if (data == array[idx])
+        {
+            return &array[idx];
+        }
+    }
+    return nullptr;
+}
+
+void ResizableArray<Entry>::print()
+{
+    for (int idx = 0; idx < num_of_entries; ++idx)
+    {
+        cout << "Entry " << idx + 1 << ": " << array[idx]->getCatagory() << endl;
+    }
+}
+
+template class ResizableArray<Entry>;
+template class ResizableArray<Node>;
+template class ResizableArray<string>;
+template class ResizableArray<int>;

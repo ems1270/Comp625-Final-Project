@@ -21,11 +21,9 @@ class Database
         ResizableArray<Entry>* directors = new ResizableArray<Entry>();
         ResizableArray<Entry>* years = new ResizableArray<Entry>();
 
-        ResizableArray<string>* loaded_databases = new ResizableArray<string>();
+        ResizableArray<int>* loaded_databases = new ResizableArray<int>();
 
-        void run();
-
-        void initData();
+        void initData(string filename = "");
         Node* titleSearch(string title);
         Node* directorSearch(string name);
         Node* yearSearch(string year);
@@ -34,7 +32,7 @@ class Database
         Node* prefixSearch(string item, ResizableArray<Node>* array);
 
     public:
-
+        void run();
 };
 
 #endif

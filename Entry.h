@@ -2,8 +2,8 @@
 #define ENTRY_H
 
 #include <string>
-#include <ResizableArray.h>
-#include <Node.h>
+#include "ResizableArray.h"
+#include "Node.h"
 using namespace std;
 
 class Entry

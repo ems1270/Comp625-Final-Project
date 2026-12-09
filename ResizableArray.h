@@ -1,13 +1,11 @@
 #ifndef RESIZEABLEARRAY_H
 #define RESIZEABLEARRAY_H
 
-using namespace std;
-
 template <typename T> 
 class ResizableArray
 {
     private:
-        T*[] array = NULL;
+        T** array;
         int size;
         int num_of_entries;
 
@@ -17,11 +15,14 @@ class ResizableArray
         ResizableArray(int size = 1);
         void append(T* data);
         
-        int size();
+        int getSize();
         int entryCount();
 
-        T* getIndex(int idx);
-        T* find(T* data);
+        T** getIndex(int idx);
+        T** find(T* data);
+
+        void print()
+
 };
 
 #endif
