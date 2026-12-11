@@ -41,21 +41,21 @@ Node* LinkedList::addNode(
     }
     else if (node->getTitle() < head->getTitle())
     {
-        cout << "Adding " << node->getTitle() << " to the head of the list" << endl;
+        // cout << "Adding " << node->getTitle() << " to the head of the list" << endl;
         node->setNext(head);
         head->setPrev(node);
         head = node;
     }
     else if (node->getTitle() > tail->getTitle())
     {
-        cout << "Adding " << node->getTitle() << " to the tail of the list" << endl;
+        // cout << "Adding " << node->getTitle() << " to the tail of the list" << endl;
         node->setPrev(tail);
         tail->setNext(node);
         tail = node;
     }
     else
     {
-        Node* prt_node = head;
+        Node* prt_node = head->getNext();
         while (prt_node != nullptr)
         {
             if(node->getTitle() < prt_node->getTitle())
@@ -65,12 +65,13 @@ Node* LinkedList::addNode(
 
                 node->setNext(prt_node);
                 prt_node->setPrev(node);
-                cout << "Adding " << node->getTitle() << " to the middle of the list" << endl;
+                // cout << "Adding " << node->getTitle() << " to the middle of the list" << endl;
                 break;
             }
             prt_node = prt_node->getNext();
         }
     }
+    length++;
     return node;
 }
 
@@ -81,7 +82,7 @@ Node* LinkedList::getIndex(int idx)
         return nullptr;
     }
     Node* node = head;
-    for (int idx = 0; idx < idx; ++idx)
+    for (int i = 0; i < idx; ++i)
     {
         node = node->getNext();
     }
@@ -93,12 +94,19 @@ Node* LinkedList::getIndex(int idx)
 //     return;
 // }
 
+int LinkedList::getLength()
+{
+    return length;
+}
+
 void LinkedList::print()
 {
     Node* node = head;
     while (node != nullptr)
     {
-        cout<<node->getTitle() << endl;
+        cout<<node->getTitle() <<endl;
         node = node->getNext();
     }
+    cout << "There are " << length << " Movies\n" << endl;
 }
+

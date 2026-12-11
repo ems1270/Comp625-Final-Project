@@ -74,11 +74,77 @@ T** ResizableArray<T>::find(T* data)
     return nullptr;
 }
 
+template<>
+int** ResizableArray<int>::find(int* data)
+{
+    if (data == nullptr)
+    {
+        return nullptr;
+    }
+
+    for (int idx = 0; idx < num_of_entries; ++idx)
+    {
+        if (*data == *array[idx])
+        {
+            return &array[idx];
+        }
+    }
+    return nullptr;
+}
+
+template<>
 void ResizableArray<Entry>::print()
 {
     for (int idx = 0; idx < num_of_entries; ++idx)
     {
         cout << "Entry " << idx + 1 << ": " << array[idx]->getCatagory() << endl;
+    }
+}
+
+template<>
+void ResizableArray<Entry>::addNode(Node* node, string search_term)
+{
+    for (int idx = 0; idx < num_of_entries; idx++)
+    {
+        Entry* entry = *getIndex(idx);
+        if (entry->getCatagory() == search_term)
+        {   
+            // cout << "added node existing title -> " << search_term << endl;
+            entry->addPointer(node);
+            return;
+        }
+    }
+
+    // cout << "added node to a new title -> " << search_term << endl;
+    //adds new entry cause doesnt exist
+    Entry* entry = new Entry(search_term);
+    entry->addPointer(node);
+    append(entry);
+    return;
+}
+
+//just prints pointer i think
+template<typename T>
+void ResizableArray<T>::printItems()
+{
+    for (int idx = 0; idx < num_of_entries; idx++)
+        cout << getIndex(idx) << endl;
+}
+
+template<>
+void ResizableArray<Entry>::printItems()
+{
+    for (int idx = 0; idx < num_of_entries; idx++)
+    {
+        Entry* entry = *getIndex(idx);
+        ResizableArray<Node>* array = entry->getArray();
+
+        cout << "\nCatagory: " << entry->getCatagory() << endl;
+        for (int i = 0; i < array->entryCount(); i++)
+        {
+            Node* movie = *array->getIndex(i);
+            movie->printInfo();
+        }
     }
 }
 

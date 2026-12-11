@@ -4,12 +4,12 @@
 void Database::run()
 {
     bool cont_run = true;
-    cout <<"\t------------\n\tDatabase.exe\n\t------------" << endl;
+    cout <<"\n\t------------\n\tDatabase.exe\n\t------------" << endl;
 
     while(cont_run)
     {
         string user_input;
-        cout << "Welcome to the Movie Database System, what would you like to do?" << endl
+        cout << "\nWelcome to the Movie Database System, what would you like to do?" << endl
             << "1) Check in or out" << endl
             << "2) Search for a Movie" << endl
             << "3) Enter a New Database" << endl
@@ -26,7 +26,7 @@ void Database::run()
             // Check in
             break;
         case '3':
-            initData("VideoDB1.txt");
+            initData();
             break;
         case '0':
             cont_run = false;
@@ -45,7 +45,7 @@ void Database::initData(string filename)
     fstream file;
     string title, director, year, movement, date, user_id;
     string* actor_array;  
-    int DB_ID, movie_count, actor_count;
+    int DB_ID, movie_count, actor_amount;
 
     if (filename == "")
     {
@@ -64,47 +64,49 @@ void Database::initData(string filename)
     file >> movie_count;
     file >> DB_ID;
 
-    cout << movie_count << " Movies Found in Database " << DB_ID << endl;
-
     if (loaded_databases->find(&DB_ID) != nullptr)
     {
-        cout << "Database Already Loaded\n" << endl;
+        cout << "Database #" << DB_ID << " Already Loaded\n" << endl;
         return;
-    }    
+    }
 
-    loaded_databases->append(&DB_ID);
+    loaded_databases->append(new int(DB_ID));
 
     for (int idx = 0; idx < movie_count; idx++)
     {
         file >> title;
         file >> director;
         file >> year;
-        file >> actor_count;
+        file >> actor_amount;
 
-        actor_array = new string[actor_count];
-        for (int i = 0; i < actor_count; i++)
+        actor_array = new string[actor_amount];
+        for (int i = 0; i < actor_amount; i++)
+        {
             file >> actor_array[i];
+        }
 
         file >> movement;
 
-        Node* node = movies->addNode(title, director, year, actor_count, actor_array);
+        Node* node = movies->addNode(title, director, year, actor_amount, actor_array);
         
-        // Entry* entry = new Entry(title);
-        // entry->addPointer(node);
-        // entries->append(entry);
-
         if (movement == "out")
         {
             file >> user_id;
             file >> date;
             node->checkOut(user_id, date);
         }
-        else
-            node->checkIn();
+        
+        titles->addNode(node, title);
+        directors->addNode(node, director);
+        years->addNode(node, year);
+        for (int i = 0; i < actor_amount; i++)
+        {
+            actors->addNode(node, actor_array[i]);
+        }
     }
 
     cout << "Database Loaded Properly\n" << endl;
-    movies->print();
+    actors->printItems();
     return;
 }
 

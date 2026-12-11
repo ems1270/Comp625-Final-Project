@@ -15,10 +15,13 @@ Node::Node(
     Node::director = director;
     Node::year = year;
     Node::max_actor_amount = actor_amount;
-    if (actor_amount > 0)
+    if (actor_amount <= 0)
         Node::actor_array = new string[actor_amount];
     else
+    {
         Node::actor_array = actor_array;
+        Node::curr_actor_amount = actor_amount;
+    }
     Node::checked_out = checked_out; 
     Node::user_id = user_id;
     Node::check_out_date = date;
@@ -112,7 +115,40 @@ void Node::checkIn()
     return;
 }
 
+string Node::getUserId()
+{
+    if (checked_out)
+        return user_id;
+    return "";
+}
+
+string Node::getCheckOutDate()
+{
+    if (checked_out)
+        return check_out_date;
+    return "";
+}
+
 bool Node::isCheckedOut()
 {
     return checked_out;
+}
+
+void Node::printInfo()
+{
+    std::cout << std::boolalpha; 
+    cout << "\nTitle: " << title << endl;
+    cout << "Director: " << director << endl;
+    cout << "Year: " << year << endl;
+    cout << "Actor Amount: " << curr_actor_amount << endl;
+    for (int idx = 0; idx < curr_actor_amount; idx++)
+        cout << "Actor #" << idx+1 << ": " << actor_array[idx] << endl;
+    cout << "Checked out: " << checked_out << endl;
+    if (checked_out)
+    {
+        cout << "User Id: " << user_id << endl;
+        cout << "Check out Date: " << check_out_date << endl;
+    }
+    std::cout << std::noboolalpha; 
+    return;
 }

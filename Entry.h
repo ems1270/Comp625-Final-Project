@@ -10,11 +10,10 @@ class Entry
 {
     private:
         string catagory;
-        string name;
         ResizableArray<Node>* pointer_array = new ResizableArray<Node>();
         
     public:
-        Entry(string catagory = NULL);
+        Entry(string catagory = "");
 
         string getCatagory();
         void setCatagory(string catagory);

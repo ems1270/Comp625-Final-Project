@@ -34,6 +34,7 @@ class LinkedList
         Node* getIndex(int idx);
         // Node* findData(string data);
 
+        int getLength();
         void print();
 };  
 

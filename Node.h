@@ -2,6 +2,7 @@
 #define NODE_H
 
 #include <string>
+#include <iostream>
 using namespace std;
 
 class Node
@@ -55,7 +56,12 @@ class Node
         void checkOut(string user_id, string date);
         void checkIn();
 
+        string getUserId();
+        string getCheckOutDate();
+
         bool isCheckedOut();
+
+        void printInfo();
 };
 
 #endif

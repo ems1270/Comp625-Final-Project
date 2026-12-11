@@ -1,6 +1,8 @@
 #ifndef RESIZEABLEARRAY_H
 #define RESIZEABLEARRAY_H
 
+#include "Node.h"
+
 template <typename T> 
 class ResizableArray
 {
@@ -21,8 +23,9 @@ class ResizableArray
         T** getIndex(int idx);
         T** find(T* data);
 
-        void print()
-
+        void print();
+        void addNode(Node* node, string search_term);
+        void printItems();
 };
 
 #endif
