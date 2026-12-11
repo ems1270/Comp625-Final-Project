@@ -3,6 +3,9 @@
 
 void Database::run()
 {
+    initData("VideoDB1.txt");
+    initData("VideoDB2.txt");
+
     bool cont_run = true;
     cout <<"\n\t------------\n\tDatabase.exe\n\t------------" << endl;
 
@@ -23,7 +26,7 @@ void Database::run()
             // Check in
             break;
         case '2':
-            // Check in
+            titleSearch();
             break;
         case '3':
             initData();
@@ -106,15 +109,26 @@ void Database::initData(string filename)
     }
 
     cout << "Database Loaded Properly\n" << endl;
-    actors->printItems();
     return;
 }
 
 
-// Node* Database::titleSearch(string name)
-// {
-//     return;
-// }
+void Database::titleSearch()
+{
+    string name;
+    ResizableArray<Node>* found_titles;
+    cout << "Enter the Title you would like to search for ('.' to exit):\n> ";
+    while(true)
+    {
+        getline(cin, name);
+        if (name == ".")
+            break;
+        found_titles = prefixSearch(name, titles);
+        found_titles->printItems();
+
+    }
+    return;
+}
 
 // Node* Database::directorSearch(string name)
 // {
@@ -131,7 +145,27 @@ void Database::initData(string filename)
 //     return;
 // }
 
-// Node* Database::prefixSearch(string item, ResizableArray* array)
-// {
-    
-// }
+ResizableArray<Node>* Database::prefixSearch(string item, ResizableArray<Entry>* array)
+{
+    ResizableArray<Node>* found_items = new ResizableArray<Node>();
+    for(int idx = 0; idx < item.length(); idx++)
+    {
+        string prefix = item.substr(0, idx);
+        for (int i = 0; i < array->entryCount(); i++)
+        {
+            Entry* entry = *array->getIndex(i);
+            string prefixed_lookup = entry->getCatagory().substr(0,idx);
+            if (strcasecmp(prefix.c_str(), prefixed_lookup.c_str()) == 0)
+            {
+                ResizableArray<Node>* node_array = entry->getArray();
+                for (int pos = 0; pos < node_array->entryCount(); pos++)
+                {
+                    Node* node = *node_array->getIndex(pos);
+                    found_items->append(node);
+                }
+            }
+        }
+
+    }
+    return found_items;
+}

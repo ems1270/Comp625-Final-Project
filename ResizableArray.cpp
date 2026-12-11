@@ -92,6 +92,12 @@ int** ResizableArray<int>::find(int* data)
     return nullptr;
 }
 
+template<typename T>
+T** ResizableArray<T>::getArray()
+{
+    return array;
+}
+
 template<>
 void ResizableArray<Entry>::print()
 {
@@ -145,6 +151,16 @@ void ResizableArray<Entry>::printItems()
             Node* movie = *array->getIndex(i);
             movie->printInfo();
         }
+    }
+}
+
+template<>
+void ResizableArray<Node>::printItems()
+{
+    for (int idx = 0; idx < num_of_entries; idx++)
+    {
+        Node* node = *getIndex(idx);
+        node->printInfo();
     }
 }
 

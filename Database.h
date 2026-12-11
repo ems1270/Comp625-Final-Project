@@ -24,12 +24,12 @@ class Database
         ResizableArray<int>* loaded_databases = new ResizableArray<int>();
 
         void initData(string filename = "");
-        Node* titleSearch(string title);
+        void titleSearch();
         Node* directorSearch(string name);
         Node* yearSearch(string year);
         Node* actorSearch(string actor);
 
-        Node* prefixSearch(string item, ResizableArray<Node>* array);
+        ResizableArray<Node>* prefixSearch(string item, ResizableArray<Entry>* array);
 
     public:
         void run();

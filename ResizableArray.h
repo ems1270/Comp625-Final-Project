@@ -23,6 +23,8 @@ class ResizableArray
         T** getIndex(int idx);
         T** find(T* data);
 
+        T** getArray();
+
         void print();
         void addNode(Node* node, string search_term);
         void printItems();
