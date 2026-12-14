@@ -69,6 +69,17 @@ void Node::setDirector(string director)
     return;
 }
 
+string Node::getYear()
+{
+    return year;
+}
+
+void Node::setYear(string year)
+{
+    Node::year = year;
+    return;
+}
+
 int Node::getActorAmount()
 {
     return max_actor_amount;

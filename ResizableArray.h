@@ -28,6 +28,7 @@ class ResizableArray
         void print();
         void addNode(Node* node, string search_term);
         void printItems();
+        
 };
 
 #endif

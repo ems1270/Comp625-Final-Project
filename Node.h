@@ -46,6 +46,9 @@ class Node
         
         string getDirector();
         void setDirector(string director);
+
+        string getYear();
+        void setYear(string year);
         
         int getActorAmount();
         void setActorAmount(int num);
