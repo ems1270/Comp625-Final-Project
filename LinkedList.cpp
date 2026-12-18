@@ -65,7 +65,7 @@ Node* LinkedList::addNode(
 
                 node->setNext(prt_node);
                 prt_node->setPrev(node);
-                // cout << "Adding " << node->getTitle() << " to the middle of the list" << endl;
+                
                 break;
             }
             prt_node = prt_node->getNext();
@@ -88,11 +88,6 @@ Node* LinkedList::getIndex(int idx)
     }
     return node;
 }
-
-// Node* LinkedList::findData(string data)
-// {
-//     return;
-// }
 
 int LinkedList::getLength()
 {

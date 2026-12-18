@@ -14,9 +14,10 @@ void Database::run()
         string user_input;
         cout <<"\n\t------------\n\tDatabase.exe\n\t------------" << endl;
         cout << "\nWelcome to the Movie Database System, what would you like to do?" << endl
-            << "1) Check in or out" << endl
-            << "2) Search for a Movie" << endl
-            << "3) Enter a New Database" << endl
+            << "1) Check out" << endl
+            << "2) Check in" << endl
+            << "3) Search for a Movie" << endl
+            << "4) Enter a New Database" << endl
             << "0) Exit" << endl
             << "> "; 
         getline(cin, user_input);
@@ -24,12 +25,15 @@ void Database::run()
         switch (user_input[0])
         {
         case '1':
-            searchMenu();
+            searchMenu(true);
             break;
         case '2':
-            searchMenu(false);
+            searchMenu(false, true);
             break;
         case '3':
+            searchMenu();
+            break;
+        case '4':
             initData();
             break;
         case '0':
@@ -44,7 +48,7 @@ void Database::run()
     }
 }
 
-void Database::searchMenu(bool check_out_mode)
+void Database::searchMenu(bool check_out_mode, bool check_in_mode)
 {
     bool cont_run = true;
     while(cont_run)
@@ -62,16 +66,16 @@ void Database::searchMenu(bool check_out_mode)
         switch (user_input[0])
         {
         case '1':
-            Search("Title", check_out_mode);
+            Search("Title", check_out_mode, check_in_mode);
             return;
         case '2':
-            Search("Director", check_out_mode);
+            Search("Director", check_out_mode, check_in_mode);
             return;
         case '3':
-            Search("Year", check_out_mode);
+            Search("Year", check_out_mode, check_in_mode);
             return;
         case '4':
-            Search("Actor", check_out_mode);
+            Search("Actor", check_out_mode, check_in_mode);
             return;
         case '0':
             cont_run = false;
@@ -153,7 +157,7 @@ void Database::initData(string filename)
 }
 
 
-void Database::Search(string search_term, bool check_out_mode)
+void Database::Search(string search_term, bool check_out_mode, bool check_in_mode)
 {
     string name;
     ResizableArray<Node>* found_movies;
@@ -165,21 +169,21 @@ void Database::Search(string search_term, bool check_out_mode)
             break;
         
         if (search_term == "Title")
-            found_movies = prefixSearch(name, titles, check_out_mode);
+            found_movies = prefixSearch(name, titles, check_out_mode, check_in_mode);
         else if (search_term == "Director")
-            found_movies = prefixSearch(name, directors, check_out_mode);
+            found_movies = prefixSearch(name, directors, check_out_mode, check_in_mode);
         else if (search_term == "Year")
-            found_movies = prefixSearch(name, years, check_out_mode);
+            found_movies = prefixSearch(name, years, check_out_mode, check_in_mode);
         else if (search_term == "Actor")
-            found_movies = prefixSearch(name, actors, check_out_mode);
-            
+            found_movies = prefixSearch(name, actors, check_out_mode, check_in_mode);
+
         if (found_movies->entryCount() == 0)
         {
             cout << "Nothing was found from that search." << endl;
         }
         else
         {
-            selectMovies(found_movies, check_out_mode);
+            selectMovies(found_movies, check_out_mode, check_in_mode);
             return;
         }
 
@@ -187,7 +191,7 @@ void Database::Search(string search_term, bool check_out_mode)
     return;
 }
 
-ResizableArray<Node>* Database::prefixSearch(string item, ResizableArray<Entry>* array, bool skip_checked_out_movies)
+ResizableArray<Node>* Database::prefixSearch(string item, ResizableArray<Entry>* array, bool skip_checked_out_movies, bool skip_checked_in_movies)
 {
     ResizableArray<Node>* found_items = new ResizableArray<Node>();
     for (int i = 0; i < array->entryCount(); i++)
@@ -200,7 +204,7 @@ ResizableArray<Node>* Database::prefixSearch(string item, ResizableArray<Entry>*
             for (int pos = 0; pos < node_array->entryCount(); pos++)
             {
                 Node* node = *node_array->getIndex(pos);
-                if (skip_checked_out_movies && node->isCheckedOut())
+                if (skip_checked_out_movies && node->isCheckedOut() || found_items->find(node) != nullptr || (skip_checked_in_movies && !node->isCheckedOut()))
                     continue;
                 else
                     found_items->append(node);
@@ -210,7 +214,7 @@ ResizableArray<Node>* Database::prefixSearch(string item, ResizableArray<Entry>*
     return found_items;
 }
 
-void Database::selectMovies(ResizableArray<Node>* array, bool check_out_mode)
+void Database::selectMovies(ResizableArray<Node>* array, bool check_out_mode, bool check_in_mode)
 {
     int page = 1, items_per_page = 7;
     int last_page = ((array->entryCount()-1) / items_per_page) + 1;
@@ -239,7 +243,7 @@ void Database::selectMovies(ResizableArray<Node>* array, bool check_out_mode)
             
         }
         cout << "\nEnter '<' to go left, and '>' to go right. Or enter P# for a specific page. ('.' to Exit)" << endl;
-        if (check_out_mode)
+        if (check_out_mode || check_in_mode)
             cout << "To select a Movie, enter the assosiated Number." << endl;
         cout << "> ";
         getline(cin, user_input);
@@ -256,9 +260,9 @@ void Database::selectMovies(ResizableArray<Node>* array, bool check_out_mode)
         }
         else if ((user_input[0] == 'P' || user_input[0] == 'p'))
         {
-            int new_page = stoi(user_input.substr(1));
-            if (new_page > 0 & new_page <= last_page)
-                page = stoi(user_input.substr(1));
+            int new_page = atoi(user_input.substr(1).c_str());
+            if (new_page > 0 && new_page <= last_page)
+                page = new_page;
             else
                 cout << "Page out of range." << endl; 
         }
@@ -266,10 +270,17 @@ void Database::selectMovies(ResizableArray<Node>* array, bool check_out_mode)
         {
             return;
         }
-        else if (check_out_mode && stoi(user_input) <= array->entryCount() && stoi(user_input) > 0)
+        else if (check_out_mode && atoi(user_input.c_str()) <= array->entryCount() && atoi(user_input.c_str()) > 0)
         {
-            Node* movie = *array->getIndex(stoi(user_input)-1);
+            Node* movie = *array->getIndex(atoi(user_input.c_str())-1);
             checkOut(movie);
+            return;
+        }
+        else if (check_in_mode && atoi(user_input.c_str()) <= array->entryCount() && atoi(user_input.c_str()) > 0)
+        {
+            Node* movie = *array->getIndex(atoi(user_input.c_str())-1);
+            movie->checkIn();
+            cout << "\nChecked in " << movie->getTitle() << ", " << movie->getDirector() << ", " << movie->getYear() << endl;
             return;
         }
         else
@@ -317,7 +328,7 @@ void Database::checkOut(Node* movie)
         {
             return;
         }
-        if (stoi(month) < 1 || stoi(month) > 12)
+        if (atoi(month.c_str()) < 1 || atoi(month.c_str()) > 12)
             month_valid = false;
         
         if (!month_valid || month.length() > 2)
@@ -340,7 +351,7 @@ void Database::checkOut(Node* movie)
         {
             return;
         }
-        if (stoi(day) < 1 || stoi(day) > 31)
+        if (atoi(day.c_str()) < 1 || atoi(day.c_str()) > 31)
             day_valid = false;
 
         if (!day_valid || day.length() > 2)
@@ -364,7 +375,7 @@ void Database::checkOut(Node* movie)
             return;
         }
 
-        if (stoi(day) < 0 || stoi(day) > 99)
+        if (atoi(year.c_str()) < 0 || atoi(year.c_str()) > 99)
             year_valid = false;
 
         if (!year_valid || year.length() > 2)
