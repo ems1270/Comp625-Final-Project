@@ -5,7 +5,7 @@
 void Database::run()
 {
     initData("VideoDB1.txt");
-    initData("VideoDB2.txt");
+    // initData("VideoDB2.txt");
 
     bool cont_run = true;
 
@@ -150,9 +150,9 @@ void Database::initData(string filename)
         {
             actors->addNode(node, actor_array[i]);
         }
-
     }
-
+    titles->sort();
+    titles->printItems();
     cout << "Database Loaded Properly\n" << endl;
     return;
 }
