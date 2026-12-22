@@ -2,8 +2,27 @@
 #include "Entry.h"
 
 // AI assisted, due to lack of experience with templates
+#include <algorithm>
 #include <string>
 #include <iostream>
+
+template <typename T>
+bool sortBefore(T* left, T* right)
+{
+    return *left < *right;
+}
+
+template <>
+bool sortBefore<Entry>(Entry* left, Entry* right)
+{
+    return left->getCatagory() < right->getCatagory();
+}
+
+template <>
+bool sortBefore<Node>(Node* left, Node* right)
+{
+    return left->getTitle() < right->getTitle();
+}
 
 template <typename T>
 ResizableArray<T>::ResizableArray(int size)
@@ -49,6 +68,23 @@ template <typename T>
 int ResizableArray<T>::entryCount()
 {
     return num_of_entries;
+}
+
+template <typename T>
+void ResizableArray<T>::sort()
+{
+    std::stable_sort(array, array + num_of_entries, [](T* left, T* right)
+    {
+        if (left == nullptr)
+        {
+            return false;
+        }
+        if (right == nullptr)
+        {
+            return true;
+        }
+        return sortBefore<T>(left, right);
+    });
 }
 
 template <typename T>
@@ -166,5 +202,4 @@ void ResizableArray<Node>::printItems()
 
 template class ResizableArray<Entry>;
 template class ResizableArray<Node>;
-template class ResizableArray<string>;
 template class ResizableArray<int>;

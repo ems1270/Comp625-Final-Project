@@ -20,6 +20,8 @@ class ResizableArray
         int getSize();
         int entryCount();
 
+        void sort();
+
         T** getIndex(int idx);
         T** find(T* data);
 

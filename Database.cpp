@@ -150,6 +150,7 @@ void Database::initData(string filename)
         {
             actors->addNode(node, actor_array[i]);
         }
+
     }
 
     cout << "Database Loaded Properly\n" << endl;
@@ -239,7 +240,7 @@ void Database::selectMovies(ResizableArray<Node>* array, bool check_out_mode, bo
                 cout << endl;
             }
             else
-                cout << endl;
+                cout << endl; //keeps spacing
             
         }
         cout << "\nEnter '<' to go left, and '>' to go right. Or enter P# for a specific page. ('.' to Exit)" << endl;
@@ -247,18 +248,18 @@ void Database::selectMovies(ResizableArray<Node>* array, bool check_out_mode, bo
             cout << "To select a Movie, enter the assosiated Number." << endl;
         cout << "> ";
         getline(cin, user_input);
-
-        if (user_input == "<")
+        //this if else chain is horrid
+        if (user_input == "<") //go left
         {
             if (page != 1)
                 page -= 1;
         }
-        else if (user_input == ">")
+        else if (user_input == ">") //go right
         {
             if (page != last_page)
                 page += 1;
         }
-        else if ((user_input[0] == 'P' || user_input[0] == 'p'))
+        else if ((user_input[0] == 'P' || user_input[0] == 'p')) //select page
         {
             int new_page = atoi(user_input.substr(1).c_str());
             if (new_page > 0 && new_page <= last_page)
@@ -266,16 +267,18 @@ void Database::selectMovies(ResizableArray<Node>* array, bool check_out_mode, bo
             else
                 cout << "Page out of range." << endl; 
         }
-        else if (user_input == ".")
+        else if (user_input == ".") //exit
         {
             return;
         }
-        else if (check_out_mode && atoi(user_input.c_str()) <= array->entryCount() && atoi(user_input.c_str()) > 0)
+        //selecting movie to checkout
+        else if (check_out_mode && atoi(user_input.c_str()) <= array->entryCount() && atoi(user_input.c_str()) > 0) 
         {
             Node* movie = *array->getIndex(atoi(user_input.c_str())-1);
             checkOut(movie);
             return;
         }
+        //selecting movie to check in
         else if (check_in_mode && atoi(user_input.c_str()) <= array->entryCount() && atoi(user_input.c_str()) > 0)
         {
             Node* movie = *array->getIndex(atoi(user_input.c_str())-1);
@@ -299,10 +302,10 @@ void Database::checkOut(Node* movie)
     month = formattedUserInput("Month", 2, 1, 12);
     if (month.empty())
         return;
-    day = formattedUserInput("Month", 2, 1, 31);
+    day = formattedUserInput("Day", 2, 1, 31);
     if (day.empty())
         return;
-    year = formattedUserInput("Month", 2, 1, 99);
+    year = formattedUserInput("Year", 2, 1, 99);
     if (day.empty())
         return;
     
@@ -314,33 +317,25 @@ void Database::checkOut(Node* movie)
     return;
 }
 
-string formattedUserInput(string type, int len, int max, int min)
+string Database::formattedUserInput(string type, int len, int min, int max)
 {
-    bool input_valid;
     string user_input;
-    do
+    while(true)
     {
-        input_valid = true;
         cout << "\nEnter the " << type << " (" << min << "-" << max << "), ('.' to Exit)\n> ";
         getline(cin, user_input);
         
         if (user_input == ".")
-        {
             return "";
-        }
 
-        if (atoi(user_input.c_str()) < min || atoi(user_input.c_str()) > max)
-            input_valid = false;
-
-        if (!input_valid || user_input.length() > len)
-        {
-            cout << "Year is invalid, Please try Again" << endl;
+        if (atoi(user_input.c_str()) < min || atoi(user_input.c_str()) > max || user_input.length() > len)
+        {    
+            cout << type << " is invalid, Please try Again" << endl;
             continue;
         }
 
         while (user_input.length() < len)
             user_input = "0" + user_input;
-            
-    } while (!input_valid);
-    return user_input;
+        return user_input;
+    } 
 }
