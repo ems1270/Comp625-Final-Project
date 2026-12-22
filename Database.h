@@ -28,6 +28,7 @@ class Database
         void Search(string search_term, bool check_out_mode = true, bool check_in_mode = false);
         void selectMovies(ResizableArray<Node>* array, bool check_out_mode = true, bool check_in_mode = false);
         void checkOut(Node* movie);
+        string formattedUserInput(string type, int len, int max, int min);
 
         ResizableArray<Node>* prefixSearch(string item, ResizableArray<Entry>* array, bool skip_checked_out_movies = true , bool skip_checked_in_movies = false);
 

@@ -292,107 +292,55 @@ void Database::checkOut(Node* movie)
 {
     string user_id, day, month, year;
     cout << "\nChecking out: " << movie->getTitle() << ", " << movie->getDirector() << ", " << movie->getYear() << endl;
-    //so long just for a user if verification 
-    bool user_id_valid, day_valid, month_valid, year_valid; //assume proper input unless found
     
-    do
-    {
-        user_id_valid = true;
-        cout << "\nEnter the User Id (4 Digit Number), ('.' to Exit)\n> ";
-        getline(cin, user_id);
-        if (user_id == ".")
-        {
-            return;
-        }
-        for(int idx = 0; idx < user_id.length(); idx++)
-            if (user_id[idx] < 48 || user_id[idx] > 57) // checks ascii values
-                user_id_valid = false;
-
-        if (!user_id_valid || user_id.length() > 4)
-        {
-            cout << "User ID is invalid, Please try Again" << endl;
-            continue;
-        }
-
-        while (user_id.length() < 4)
-            user_id = "0" + user_id;
-        
-    } while (!user_id_valid);
-
-    do
-    {
-        month_valid = true;
-        cout << "\nEnter the Month (1-12), ('.' to Exit)\n> ";
-        getline(cin, month);
-        if (month == ".")
-        {
-            return;
-        }
-        if (atoi(month.c_str()) < 1 || atoi(month.c_str()) > 12)
-            month_valid = false;
-        
-        if (!month_valid || month.length() > 2)
-        {
-            cout << "Month is invalid, Please try Again" << endl;
-            continue;
-        }
-
-        while (month.length() < 2)
-            month = "0" + month;
-        
-    } while (!month_valid);
-
-    do
-    {
-        day_valid = true;
-        cout << "\nEnter the Day (1-31), ('.' to Exit)\n> ";
-        getline(cin, day);
-        if (day == ".")
-        {
-            return;
-        }
-        if (atoi(day.c_str()) < 1 || atoi(day.c_str()) > 31)
-            day_valid = false;
-
-        if (!day_valid || day.length() > 2)
-        {
-            cout << "Day is invalid, Please try Again" << endl;
-            continue;
-        }
-
-        while (day.length() < 2)
-            day = "0" + day;
-        
-    } while (!day_valid);
-
-    do
-    {
-        year_valid = true;
-        cout << "\nEnter the Year (0-99), ('.' to Exit)\n> ";
-        getline(cin, year);
-        if (year == ".")
-        {
-            return;
-        }
-
-        if (atoi(year.c_str()) < 0 || atoi(year.c_str()) > 99)
-            year_valid = false;
-
-        if (!year_valid || year.length() > 2)
-        {
-            cout << "Year is invalid, Please try Again" << endl;
-            continue;
-        }
-
-        while (year.length() < 2)
-            year = "0" + year;
-        
-    } while (!year_valid);
-
+    user_id = formattedUserInput("User ID", 4, 0, 9999);
+    if (user_id.empty())
+        return;
+    month = formattedUserInput("Month", 2, 1, 12);
+    if (month.empty())
+        return;
+    day = formattedUserInput("Month", 2, 1, 31);
+    if (day.empty())
+        return;
+    year = formattedUserInput("Month", 2, 1, 99);
+    if (day.empty())
+        return;
+    
     string date = month + "-" + day + "-" + year;
     movie->checkOut(user_id, date);
     cout << "\nChecked out " << movie->getTitle() << ", " << movie->getDirector() << ", " << movie->getYear() << endl;
     cout << "Under User: " << user_id << endl;
     cout << "On " << date << endl;
     return;
+}
+
+string formattedUserInput(string type, int len, int max, int min)
+{
+    bool input_valid;
+    string user_input;
+    do
+    {
+        input_valid = true;
+        cout << "\nEnter the " << type << " (" << min << "-" << max << "), ('.' to Exit)\n> ";
+        getline(cin, user_input);
+        
+        if (user_input == ".")
+        {
+            return "";
+        }
+
+        if (atoi(user_input.c_str()) < min || atoi(user_input.c_str()) > max)
+            input_valid = false;
+
+        if (!input_valid || user_input.length() > len)
+        {
+            cout << "Year is invalid, Please try Again" << endl;
+            continue;
+        }
+
+        while (user_input.length() < len)
+            user_input = "0" + user_input;
+            
+    } while (!input_valid);
+    return user_input;
 }
