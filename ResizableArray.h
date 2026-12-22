@@ -23,6 +23,7 @@ class ResizableArray
         void sort();
 
         T** getIndex(int idx);
+        bool setIndex(int idx, T* data);
         T** find(T* data);
 
         T** getArray();

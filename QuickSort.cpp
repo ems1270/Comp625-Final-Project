@@ -1,4 +1,5 @@
 #include "QuickSort.h"
+#include <strings.h>
 
 //This was code from one of your lectures that was written down
 //saved alot of time
@@ -20,9 +21,11 @@ int QuickSort::partition(Entry* array[], int min, int max)
         int right = max;
         while (left < right)
         {
-            while (array[left]->getCatagory() <= partitionValue && left < right)
+            while (left < right &&
+                   strcasecmp(array[left]->getCatagory().c_str(), partitionValue.c_str()) <= 0)
                 left++;
-            while (array[right]->getCatagory() > partitionValue)
+            while (right > min &&
+                   strcasecmp(array[right]->getCatagory().c_str(), partitionValue.c_str()) > 0)
                 right--;
 
             if (left < right)

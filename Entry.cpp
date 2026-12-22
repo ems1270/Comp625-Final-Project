@@ -1,5 +1,6 @@
 #include "Entry.h"
 #include <strings.h>
+// just holds data, could have been a struct i think
 
 Entry::Entry(string catagory)
 {

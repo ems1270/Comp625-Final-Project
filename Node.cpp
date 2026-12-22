@@ -1,6 +1,7 @@
 #include "Node.h"
 #include <strings.h>
 
+// Constructor for node, sets all attribues
 Node::Node(
     string title, 
     string director, 
@@ -96,6 +97,7 @@ string* Node::getActorArray()
     return actor_array;
 }
 
+//adds actor, tho is never used in the code
 void Node::addActor(string name)
 {
     if (actor_array == NULL)
@@ -106,6 +108,7 @@ void Node::addActor(string name)
 
     return;
 }
+
 
 void Node::checkOut(string user_id, string date)
 {
@@ -145,6 +148,7 @@ bool Node::isCheckedOut()
     return checked_out;
 }
 
+//prints to the screen all attribues of the node
 void Node::printInfo()
 {
     std::cout << std::boolalpha; 

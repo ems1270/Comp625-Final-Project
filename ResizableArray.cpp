@@ -6,6 +6,7 @@
 #include <string>
 #include <iostream>
 
+//constructor, where if no size is given it auto sets to 1
 template <typename T>
 ResizableArray<T>::ResizableArray(int size)
     : array(nullptr), size(size > 0 ? size : 1), num_of_entries(0)
@@ -13,6 +14,7 @@ ResizableArray<T>::ResizableArray(int size)
     array = new T*[this->size]();
 }
 
+// adds to the end of the array
 template <typename T>
 void ResizableArray<T>::append(T* data)
 {
@@ -24,6 +26,7 @@ void ResizableArray<T>::append(T* data)
     array[num_of_entries++] = data;
 }
 
+//if the array is full, this doubles the size and adds everything to the new array
 template <typename T>
 void ResizableArray<T>::resize()
 {
@@ -60,6 +63,17 @@ T** ResizableArray<T>::getIndex(int idx)
         return nullptr;
     }
     return &array[idx];
+}
+
+template <typename T>
+bool ResizableArray<T>::setIndex(int idx, T* data)
+{
+    if (idx < 0 || idx >= num_of_entries)
+    {
+        return false;
+    }
+    array[idx] = data;
+    return true;
 }
 
 template <typename T>
@@ -108,6 +122,7 @@ void ResizableArray<Entry>::print()
     }
 }
 
+// becuase there is entry arrays, there needed to be a way to add nodes to that entry
 template<>
 void ResizableArray<Entry>::addNode(Node* node, string search_term)
 {
@@ -130,10 +145,11 @@ void ResizableArray<Entry>::addNode(Node* node, string search_term)
     return;
 }
 
+//can only be used by entry types
 template <>
 void ResizableArray<Entry>::sort()
 {
-    QuickSort::quick_sort(array, 0, num_of_entries-1);
+    QuickSort::quick_sort(array, 0, num_of_entries - 1);
 }
 
 
@@ -154,11 +170,11 @@ void ResizableArray<Entry>::printItems()
         ResizableArray<Node>* array = entry->getArray();
 
         cout << "\nCatagory: " << entry->getCatagory() << endl;
-        for (int i = 0; i < array->entryCount(); i++)
-        {
-            Node* movie = *array->getIndex(i);
-            movie->printInfo();
-        }
+        // for (int i = 0; i < array->entryCount(); i++)
+        // {
+        //     Node* movie = *array->getIndex(i);
+        //     movie->printInfo();
+        // }
     }
 }
 

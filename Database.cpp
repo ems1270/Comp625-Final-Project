@@ -1,12 +1,9 @@
 #include "Database.h"
 #include <strings.h>
 
-
+// Main loop, handles initial user input and menu display
 void Database::run()
 {
-    initData("VideoDB1.txt");
-    // initData("VideoDB2.txt");
-
     bool cont_run = true;
 
     while(cont_run)
@@ -48,6 +45,8 @@ void Database::run()
     }
 }
 
+//Asks user what item they want to search for
+// Takes in if it will be to check in or out
 void Database::searchMenu(bool check_out_mode, bool check_in_mode)
 {
     bool cont_run = true;
@@ -87,6 +86,8 @@ void Database::searchMenu(bool check_out_mode, bool check_in_mode)
     }
 }
 
+// Initializes Data, prompts user for the file, and loads it into the linked list
+// Additionally adds to all the sub arrays and sorts those arrays
 void Database::initData(string filename)
 {
     fstream file;
@@ -152,12 +153,16 @@ void Database::initData(string filename)
         }
     }
     titles->sort();
-    titles->printItems();
+    directors->sort();
+    years->sort();
+    actors->sort();
+
     cout << "Database Loaded Properly\n" << endl;
     return;
 }
 
-
+// Inpropper name but this is the search entry portion, where it will use Prefix Search
+// on the chosen array. Then will send the result to the movie selection menu
 void Database::Search(string search_term, bool check_out_mode, bool check_in_mode)
 {
     string name;
@@ -192,6 +197,9 @@ void Database::Search(string search_term, bool check_out_mode, bool check_in_mod
     return;
 }
 
+// The prefix search of the resizable arrays. This does a prefix search on every item in the array
+// this is to populate the selection menu. It additionnaly can filter out checked in vs checked out
+// this is used for the different user options, aka check in or check out.
 ResizableArray<Node>* Database::prefixSearch(string item, ResizableArray<Entry>* array, bool skip_checked_out_movies, bool skip_checked_in_movies)
 {
     ResizableArray<Node>* found_items = new ResizableArray<Node>();
@@ -215,6 +223,11 @@ ResizableArray<Node>* Database::prefixSearch(string item, ResizableArray<Entry>*
     return found_items;
 }
 
+// Here is where the selection menu prints out. Handles formatting the pages and selection
+// prints out, currently 7 items, to the screen, and the user can choose one of those items
+// or change page.
+// if in checkout mode, it will send the selected movie to be checked out
+// if in checkin mode, it calls the nodes check in method
 void Database::selectMovies(ResizableArray<Node>* array, bool check_out_mode, bool check_in_mode)
 {
     int page = 1, items_per_page = 7;
@@ -291,6 +304,7 @@ void Database::selectMovies(ResizableArray<Node>* array, bool check_out_mode, bo
     }
 }
 
+// This gathers the formatted information for checking out a movie, and checks out the movie
 void Database::checkOut(Node* movie)
 {
     string user_id, day, month, year;
@@ -317,6 +331,8 @@ void Database::checkOut(Node* movie)
     return;
 }
 
+//this is what handles the formatting, if a input is invalid or too short it will fix it
+// user id of 12, becomes 0012.
 string Database::formattedUserInput(string type, int len, int min, int max)
 {
     string user_input;

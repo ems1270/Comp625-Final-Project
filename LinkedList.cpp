@@ -1,6 +1,9 @@
 #include "LinkedList.h"
 #include <strings.h>
 
+// Technically never used in this project becuase all searches go through the other arrays
+
+
 Node* LinkedList::getHead()
 {
     return head;
@@ -23,6 +26,8 @@ void LinkedList::setTail(Node* node)
     return;
 }
 
+// takes in all info needed to make a node, and adds a new node to the correct position in the array
+// array is always sorted, new nodes are added in their correct pos.
 Node* LinkedList::addNode(
     string title, 
     string director, 
@@ -75,6 +80,7 @@ Node* LinkedList::addNode(
     return node;
 }
 
+
 Node* LinkedList::getIndex(int idx)
 {
     if (idx < 0 || idx >= length)
@@ -94,6 +100,7 @@ int LinkedList::getLength()
     return length;
 }
 
+//loops through the array, displaying every node
 void LinkedList::print()
 {
     Node* node = head;
